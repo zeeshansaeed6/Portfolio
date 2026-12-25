@@ -36,6 +36,15 @@ export const projects: Project[] = [
     link: "https://github.com/zeeshansaeed6/IntentLock",
   },
   {
+    name: "GigLedger",
+    category: "Gig Worker Income & Proof",
+    tools: ["React Native", "Expo", "Node.js", "Prisma", "FastAPI", "Django", "PostgreSQL"],
+    description:
+      "Team project (I lead the core API and mobile app): an income record, proof and protection app for India's gig workers. Mobile app and Node API, a Python AI service that extracts earnings and drafts appeals, and a Django portal for statements and verification.",
+    image: "/images/project-gigledger.webp",
+    link: "https://github.com/zeeshansaeed6/GigLedger",
+  },
+  {
     name: "Krikbuzz Live",
     category: "Live Cricket Match Centre",
     tools: ["React 19", "Node.js", "Express 5", "WebSocket", "MongoDB Atlas", "Gemini API"],
@@ -97,6 +106,15 @@ export const projects: Project[] = [
       "Browser-based code playground in the style of CodePen. Edit HTML, CSS and JavaScript side by side with a sandboxed live preview, a built-in console, starter templates and one-click export.",
     image: "/images/project-codeforge.webp",
     link: "https://html-css-js-editor-zeeshan.web.app",
+  },
+  {
+    name: "TensorTonic Solutions",
+    category: "Machine Learning From Scratch",
+    tools: ["Python", "NumPy", "Machine Learning"],
+    description:
+      "My solutions to machine learning problems implemented from scratch in NumPy, such as matrix transpose, sequence padding and a vectorised sigmoid. Each one is verified on my TensorTonic profile.",
+    image: "/images/project-tensortonic.webp",
+    link: "https://github.com/zeeshansaeed6/TensorTonic-Solutions",
   },
   {
     name: "My React App",
