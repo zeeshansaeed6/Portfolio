@@ -316,6 +316,11 @@
   }
 }
 @media only screen and (max-width: 1024px) {
+  /* Laid out from the start on phones and tablets: revealing it on scroll made
+     the page grow, so the pinned projects below jumped. */
+  .what-box-in {
+    display: flex;
+  }
   .whatIDO {
     height: auto;
     padding: 50px 0px;

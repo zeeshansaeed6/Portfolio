@@ -295,3 +295,16 @@
     height: 135px;
   }
 }
+
+/* From this width the social icons are fixed on the left edge (see
+   SocialIcons.css), so the cards stop just to the right of them. */
+@media only screen and (min-width: 900px) {
+  .work-track-wrapper {
+    width: auto;
+    margin-left: calc(max(3vw, (100vw - var(--cMaxWidth)) / 2) + 35px);
+    overflow-x: clip;
+  }
+  .work-flex {
+    padding-left: 12px;
+  }
+}

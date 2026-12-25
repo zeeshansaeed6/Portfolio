@@ -33,9 +33,9 @@ const Work = () => {
 
       const getTranslateX = () => {
         const totalWidth = workFlex.scrollWidth;
-        const viewportWidth = window.innerWidth;
-        const extraOffset = viewportWidth <= 1024 ? 40 : 80;
-        return Math.max(0, totalWidth - viewportWidth + extraOffset);
+        const trackWidth = workFlex.parentElement?.clientWidth ?? window.innerWidth;
+        const extraOffset = window.innerWidth <= 1024 ? 40 : 80;
+        return Math.max(0, totalWidth - trackWidth + extraOffset);
       };
 
       const timeline = gsap.timeline({
