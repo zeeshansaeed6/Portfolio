@@ -36,6 +36,24 @@ export const projects: Project[] = [
     link: "https://github.com/zeeshansaeed6/IntentLock",
   },
   {
+    name: "Krikbuzz Live",
+    category: "Live Cricket Match Centre",
+    tools: ["React 19", "Node.js", "Express 5", "WebSocket", "MongoDB Atlas", "Gemini API"],
+    description:
+      "Live cricket scoreboard that updates ball by ball for every fan within a second. Fans can predict overs on a leaderboard, chat, and ask an assistant that answers only from stored match data. 148 server tests and a 50-client load test.",
+    image: "/images/project-krikbuzz.webp",
+    link: "https://krikbuzz-live-shkb.onrender.com",
+  },
+  {
+    name: "DocuMind",
+    category: "AI Document Assistant",
+    tools: ["React 18", "Vite", "Express", "MongoDB Atlas", "Gemini API", "Web Speech API"],
+    description:
+      "Upload a PDF or text file, then ask questions by typing or speaking. Answers come only from your document and are read aloud in English, Hindi, Telugu or Urdu. If the document doesn't say, the app says so.",
+    image: "/images/project-documind.webp",
+    link: "https://docu-mind-azure-three.vercel.app/",
+  },
+  {
     name: "OmniMarket",
     category: "MERN Multi-Vendor Hub",
     tools: ["MERN Stack", "Stripe Escrow", "Multi-Currency", "Redux", "RBAC"],
@@ -70,6 +88,15 @@ export const projects: Project[] = [
       "Identifies snake species from a photo in real time, scores the venom risk, enhances low-light photos, and uses GPS to route you to the nearest hospital with antivenom.",
     image: "/images/project-serpentai.webp",
     link: "https://github.com/zeeshansaeed6/SerpentAI-",
+  },
+  {
+    name: "CodeForge",
+    category: "Online HTML, CSS & JS Editor",
+    tools: ["React 19", "Vite", "CodeMirror", "Firebase Hosting"],
+    description:
+      "Browser-based code playground in the style of CodePen. Edit HTML, CSS and JavaScript side by side with a sandboxed live preview, a built-in console, starter templates and one-click export.",
+    image: "/images/project-codeforge.webp",
+    link: "https://html-css-js-editor-zeeshan.web.app",
   },
   {
     name: "My React App",
