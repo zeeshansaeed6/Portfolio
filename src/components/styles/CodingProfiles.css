@@ -315,53 +315,25 @@
   box-shadow: 0 10px 30px var(--tone-glow);
   transition-delay: 0s;
 }
-.badge-emblem {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 88px;
-  height: 98px;
+.badge-art {
+  display: block;
+  width: auto;
+  height: 104px;
+  max-width: 104px;
   margin-bottom: 16px;
-  filter: drop-shadow(0 6px 16px var(--tone-glow));
+  object-fit: contain;
+  filter: drop-shadow(0 8px 16px var(--tone-glow));
   transition: transform 0.35s ease, filter 0.35s ease;
 }
-.badge-emblem::before,
-.badge-emblem::after {
-  content: "";
-  position: absolute;
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-}
-.badge-emblem::before {
-  inset: 0;
-  background: linear-gradient(150deg, var(--tone-a), var(--tone-b));
-}
-.badge-emblem::after {
-  inset: 3px;
-  background: radial-gradient(circle at 50% 28%, #2a1f35, #120d16 72%);
-}
-.badge-glyph {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  font-size: 34px;
-  color: var(--tone-a);
-}
-.badge:hover .badge-emblem {
-  transform: translateY(-4px) rotate(-3deg);
-  filter: drop-shadow(0 10px 24px var(--tone-glow));
+.badge:hover .badge-art {
+  transform: translateY(-4px) scale(1.05);
+  filter: drop-shadow(0 12px 24px var(--tone-glow));
 }
 .badge h4 {
   margin: 0;
   font-size: 18px;
   font-weight: 500;
   line-height: 1.25;
-}
-.badge-stars {
-  display: flex;
-  gap: 3px;
-  margin-top: 8px;
-  font-size: 13px;
-  color: #ffd166;
 }
 .badge-meta {
   margin: 8px 0 0;
@@ -453,6 +425,10 @@
   .badge h4 {
     font-size: 16px;
   }
+  .badge-art {
+    height: 88px;
+    max-width: 88px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -462,10 +438,10 @@
     transition: none;
   }
   .badge,
-  .badge-emblem {
+  .badge-art {
     transition: none;
   }
-  .badge:hover .badge-emblem {
+  .badge:hover .badge-art {
     transform: none;
   }
 }

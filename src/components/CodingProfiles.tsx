@@ -1,23 +1,11 @@
 import { useEffect, useRef, type ComponentType } from "react";
-import {
-  FaArrowUpRightFromSquare,
-  FaCrown,
-  FaDatabase,
-  FaFire,
-  FaJs,
-  FaPuzzlePiece,
-  FaPython,
-  FaReact,
-  FaStar,
-} from "react-icons/fa6";
-import { SiC, SiHackerearth, SiHackerrank, SiLeetcode } from "react-icons/si";
-import { TbBinaryTree, TbSortAscending } from "react-icons/tb";
+import { FaArrowUpRightFromSquare } from "react-icons/fa6";
+import { SiHackerearth, SiHackerrank, SiLeetcode } from "react-icons/si";
 import {
   badges,
   codingStats,
   otherProfiles,
   platforms,
-  type BadgeIcon,
   type PlatformId,
 } from "../data/codingProfiles";
 import "./styles/CodingProfiles.css";
@@ -25,19 +13,6 @@ import "./styles/CodingProfiles.css";
 const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-const badgeIcons: Record<BadgeIcon, ComponentType> = {
-  puzzle: FaPuzzlePiece,
-  python: FaPython,
-  database: FaDatabase,
-  react: FaReact,
-  tree: TbBinaryTree,
-  algorithm: TbSortAscending,
-  c: SiC,
-  javascript: FaJs,
-  crown: FaCrown,
-  fire: FaFire,
-};
 
 const platformLogos: Record<PlatformId, ComponentType> = {
   leetcode: SiLeetcode,
@@ -113,14 +88,6 @@ const CountUp = ({ value, prefix = "" }: { value: number; prefix?: string }) => 
     </span>
   );
 };
-
-const Stars = ({ count, label }: { count: number; label: string }) => (
-  <span className="badge-stars" role="img" aria-label={`${count} stars, ${label}`}>
-    {Array.from({ length: count }, (_, index) => (
-      <FaStar key={index} aria-hidden="true" />
-    ))}
-  </span>
-);
 
 const CodingProfiles = () => {
   const statsRef = useReveal<HTMLDivElement>();
@@ -234,7 +201,6 @@ const CodingProfiles = () => {
         <h3 className="badges-title">Badges</h3>
         <ul className="badge-grid" ref={badgesRef}>
           {badges.map((badge, index) => {
-            const Icon = badgeIcons[badge.icon];
             const platformName = platforms.find((platform) => platform.id === badge.platform)?.name ?? "";
             return (
               <li
@@ -242,13 +208,16 @@ const CodingProfiles = () => {
                 style={{ "--i": index } as React.CSSProperties}
                 key={`${badge.platform}-${badge.name}`}
               >
-                <div className="badge-emblem" aria-hidden="true">
-                  <span className="badge-glyph">
-                    <Icon />
-                  </span>
-                </div>
+                <img
+                  className="badge-art"
+                  src={badge.image}
+                  alt={`${platformName} ${badge.name} badge${badge.stars ? `, ${badge.stars} stars` : ""}`}
+                  width={104}
+                  height={104}
+                  loading="lazy"
+                  decoding="async"
+                />
                 <h4>{badge.name}</h4>
-                {badge.stars ? <Stars count={badge.stars} label={`${platformName} ${badge.name}`} /> : null}
                 <p className="badge-meta">
                   {platformName}
                   {badge.earned ? ` · ${badge.earned}` : ""}
