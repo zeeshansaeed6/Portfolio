@@ -5,7 +5,9 @@ import {
 import { SiLeetcode } from "react-icons/si";
 import { MdOutlineEmail } from "react-icons/md";
 import "./styles/SocialIcons.css";
+import { TbNotes } from "react-icons/tb";
 import { useEffect } from "react";
+import HoverLinks from "./HoverLinks";
 import { handleEmailClick } from "./utils/email";
 
 const SocialIcons = () => {
@@ -112,6 +114,18 @@ const SocialIcons = () => {
           </a>
         </span>
       </div>
+      <a
+        className="resume-button"
+        href="/Zeeshan_Resume.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="View & Download Resume (Zeeshan Saeed)"
+      >
+        <HoverLinks text="RESUME" />
+        <span>
+          <TbNotes />
+        </span>
+      </a>
     </div>
   );
 };

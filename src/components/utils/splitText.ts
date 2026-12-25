@@ -27,9 +27,8 @@ export default function setSplitText() {
     }
 
     para.split = new SplitText(para, {
-      // Words only: fixed line boxes keep the breaks measured before the web
-      // font loads, which left stray half-empty lines in the paragraph.
-      type: "words",
+      type: "lines,words",
+      linesClass: "split-line",
       // Split into whole words, so screen readers can read the text as is;
       // an aria-label isn't allowed on a <p>.
       aria: "none",
@@ -37,7 +36,7 @@ export default function setSplitText() {
 
     para.anim = gsap.fromTo(
       para.split.words,
-      { autoAlpha: 0, y: 24 },
+      { autoAlpha: 0, y: 80 },
       {
         autoAlpha: 1,
         scrollTrigger: {

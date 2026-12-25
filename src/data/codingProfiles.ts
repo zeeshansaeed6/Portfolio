@@ -24,6 +24,7 @@ export interface Platform {
   caption: string;
   /** Easy / Medium / Hard split, where the platform reports it. */
   split?: { label: string; value: number; tone: "easy" | "medium" | "hard" }[];
+  highlights: string[];
 }
 
 export const platforms: Platform[] = [
@@ -39,6 +40,7 @@ export const platforms: Platform[] = [
       { label: "Medium", value: 208, tone: "medium" },
       { label: "Hard", value: 95, tone: "hard" },
     ],
+    highlights: ["100 Days Badge 2026", "50 Days Badge 2026"],
   },
   {
     id: "hackerrank",
@@ -47,6 +49,7 @@ export const platforms: Platform[] = [
     url: "https://www.hackerrank.com/profile/saeedzeeshan2003",
     solved: 146,
     caption: "fundamentals problems",
+    highlights: ["Problem Solving, 6 stars", "Python, SQL and React, 5 stars"],
   },
   {
     id: "hackerearth",
@@ -55,6 +58,7 @@ export const platforms: Platform[] = [
     url: "https://www.hackerearth.com/@zeeshansaeed/",
     solved: 250,
     caption: "competitive programming problems",
+    highlights: ["Master level", "Data Structures, 6 stars"],
   },
 ];
 

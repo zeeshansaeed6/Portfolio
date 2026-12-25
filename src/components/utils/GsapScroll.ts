@@ -235,6 +235,15 @@ export function setHeroImageTimeline() {
         { y: "15%", duration: 2, immediateRender: false },
         0
       );
+  } else {
+    const tM2 = gsap.timeline({
+      scrollTrigger: {
+        trigger: ".what-box-in",
+        start: "top 70%",
+        end: "bottom top",
+      },
+    });
+    tM2.to(".what-box-in", { display: "flex", duration: 0.1, delay: 0 }, 0);
   }
 }
 
@@ -245,8 +254,7 @@ export function setAllTimeline() {
     scrollTrigger: {
       trigger: ".career-section",
       start: "top 30%",
-      // Every entry is fully lit by the time the section is on screen.
-      end: "bottom 85%",
+      end: "100% center",
       scrub: true,
       invalidateOnRefresh: true,
     },
@@ -281,4 +289,20 @@ export function setAllTimeline() {
       },
       0
     );
+
+  if (window.innerWidth > 1024) {
+    careerTimeline.fromTo(
+      ".career-section",
+      { y: 0 },
+      { y: "20%", duration: 0.5, delay: 0.2 },
+      0
+    );
+  } else {
+    careerTimeline.fromTo(
+      ".career-section",
+      { y: 0 },
+      { y: 0, duration: 0.5, delay: 0.2 },
+      0
+    );
+  }
 }

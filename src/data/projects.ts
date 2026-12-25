@@ -7,13 +7,6 @@ export interface Project {
   link: string;
 }
 
-/** The first few projects get a large card in the scrolling rail; the rest are listed below it. */
-export const FEATURED_COUNT = 6;
-
-/** Says where a project link goes: its code on GitHub, or the running app. */
-export const linkLabel = (link: string) =>
-  link.startsWith("https://github.com/") ? "View code" : "Open live site";
-
 export const projects: Project[] = [
   {
     name: "Aegis Ultimate",

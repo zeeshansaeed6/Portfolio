@@ -88,6 +88,7 @@ const WhatIDo = () => {
 
             <div className="what-content-in">
               <h3>DEVELOP</h3>
+              <h4>Description</h4>
               <p>
                 Building end-to-end full-stack web applications and robust backend systems using JavaScript, the MERN stack (MongoDB, Express.js, React, Node.js), and FastAPI. Focused on clean architecture, scalable RESTful APIs, and algorithmic performance optimization.
               </p>
@@ -131,6 +132,7 @@ const WhatIDo = () => {
             <div className="what-corner"></div>
             <div className="what-content-in">
               <h3>AI & ML</h3>
+              <h4>Description</h4>
               <p>
                 Engineering intelligent solutions by integrating Large Language Models (LLMs) and Generative AI tools. Developing computer vision & deep learning CNN models with TensorFlow and OpenCV, alongside interactive Plotly analytics.
               </p>

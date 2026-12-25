@@ -1,39 +1,148 @@
 .coding-section {
-  margin: 0 auto;
-  padding: 110px 0 40px;
-}
-.coding-section h2 {
-  margin: 0;
-  font-size: clamp(40px, 6.4vw, 88px);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-}
-.coding-intro {
-  max-width: 62ch;
-  margin: 22px 0 64px;
-  font-size: 18px;
-  line-height: 1.55;
-  color: #cfc7d6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  height: auto;
+  margin: auto;
+  margin-bottom: 40px;
+  padding: 120px 0px;
 }
 
-/* One column per platform; each keeps its own brand colour. */
+.coding-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 10px;
+  box-sizing: border-box;
+}
+
+.coding-section h2 {
+  font-size: 70px;
+  line-height: 70px;
+  font-weight: 400;
+  text-align: center;
+  background: linear-gradient(0deg, #7f40ff, #ffffff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  margin-top: 50px;
+  margin-bottom: 36px;
+}
+.coding-section h2 > span {
+  font-family: "Geist", sans-serif;
+  font-weight: 300;
+}
+
+.coding-intro {
+  max-width: 640px;
+  margin: 0 auto 64px auto;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1.5;
+  color: #d8d0de;
+}
+
+/* Reveal on scroll */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.is-visible .reveal-item,
+.is-visible.reveal-item {
+  opacity: 1;
+  transform: none;
+}
+
+/* Headline numbers */
+.coding-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.coding-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 28px 18px 24px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.coding-stat-value {
+  font-size: 56px;
+  line-height: 1.05;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #ffffff, var(--accentColor));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.coding-stat-label {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--accentColor);
+}
+.coding-stat-note {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.4;
+  color: #a79eaf;
+}
+
+/* One card per platform */
 .platform-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 48px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 80px;
 }
 .platform {
-  --tone: #ffb21e;
-  padding-top: 22px;
-  border-top: 2px solid var(--tone);
+  --tone-a: #c2a4ff;
+  --tone-b: #7f40ff;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 26px 26px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.platform::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--tone-a), var(--tone-b), transparent);
+}
+.platform--leetcode {
+  --tone-a: #ffb21e;
+  --tone-b: #ff7a18;
 }
 .platform--hackerrank {
-  --tone: #4be58a;
+  --tone-a: #4be58a;
+  --tone-b: #00b957;
 }
 .platform--hackerearth {
-  --tone: #9aa6ff;
+  --tone-a: #9aa6ff;
+  --tone-b: #5b6cff;
 }
 .platform-header {
   display: flex;
@@ -41,13 +150,20 @@
   gap: 14px;
 }
 .platform-logo {
-  display: flex;
-  font-size: 30px;
-  color: var(--tone);
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  font-size: 24px;
+  color: var(--tone-a);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  flex: none;
 }
 .platform h3 {
   margin: 0;
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 500;
   line-height: 1.2;
 }
@@ -55,36 +171,41 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 14.5px;
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 300;
   color: #a79eaf;
+  transition: color 0.25s ease;
 }
 .platform-handle svg {
   font-size: 11px;
 }
-.platform-handle:hover {
-  color: var(--tone);
+.platform-handle:hover,
+.platform-handle:focus-visible {
+  color: var(--tone-a);
 }
 .platform-number {
-  margin: 22px 0 0;
-  font-size: 48px;
-  font-weight: 500;
+  margin: 28px 0 0;
+  font-size: 72px;
   line-height: 1;
-  letter-spacing: -0.02em;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
+  color: #ffffff;
 }
 .platform-caption {
   margin: 8px 0 0;
   font-size: 16px;
+  font-weight: 300;
   color: #cfc7d6;
 }
 .platform-split {
-  margin-top: 20px;
+  margin-top: 24px;
 }
 .split-bar {
   display: flex;
   gap: 3px;
-  height: 8px;
-  border-radius: 4px;
+  height: 10px;
+  border-radius: 6px;
   overflow: hidden;
 }
 .split-segment--easy,
@@ -102,11 +223,12 @@
 .split-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 16px;
-  margin: 10px 0 0;
+  gap: 6px 16px;
+  margin: 12px 0 0;
   padding: 0;
   list-style: none;
-  font-size: 14.5px;
+  font-size: 14px;
+  font-weight: 300;
   color: #cfc7d6;
 }
 .split-legend b {
@@ -117,50 +239,120 @@
   display: inline-block;
   width: 8px;
   height: 8px;
-  margin-right: 5px;
+  margin-right: 6px;
   border-radius: 50%;
 }
-
-/* The badges stand on their own artwork, without boxes around them. */
-.badges-title {
-  margin: 76px 0 30px;
-  font-size: clamp(26px, 2.6vw, 34px);
+.platform-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: auto 0 0;
+  padding: 24px 0 0;
+  list-style: none;
+}
+.platform-highlights li {
+  padding: 6px 12px;
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: -0.3px;
+  border-radius: 999px;
+  color: var(--tone-a);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Badge wall */
+.badges-title {
+  margin: 0 0 40px;
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--accentColor);
 }
 .badge-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 40px 16px;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 18px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .badge {
+  --tone-a: #c2a4ff;
+  --tone-b: #7f40ff;
+  --tone-glow: rgba(194, 164, 255, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
+  padding: 26px 14px 22px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  transition-delay: calc(var(--i, 0) * 70ms), calc(var(--i, 0) * 70ms), 0s, 0s, 0s;
+}
+.badge--leetcode {
+  --tone-a: #ffb21e;
+  --tone-b: #ff7a18;
+  --tone-glow: rgba(255, 161, 22, 0.34);
+}
+.badge--hackerrank {
+  --tone-a: #4be58a;
+  --tone-b: #00b957;
+  --tone-glow: rgba(46, 200, 102, 0.34);
+}
+.badge--hackerearth {
+  --tone-a: #9aa6ff;
+  --tone-b: #5b6cff;
+  --tone-glow: rgba(123, 134, 255, 0.4);
+}
+.is-visible .badge:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--tone-a);
+  box-shadow: 0 10px 30px var(--tone-glow);
+  transition-delay: 0s;
 }
 .badge-art {
   display: block;
   width: auto;
   height: 104px;
-  max-width: 100%;
-  margin: 0 auto 14px;
+  max-width: 104px;
+  margin-bottom: 16px;
   object-fit: contain;
+  filter: drop-shadow(0 8px 16px var(--tone-glow));
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+.badge:hover .badge-art {
+  transform: translateY(-4px) scale(1.05);
+  filter: drop-shadow(0 12px 24px var(--tone-glow));
 }
 .badge h4 {
   margin: 0;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 500;
   line-height: 1.25;
 }
 .badge-meta {
-  margin: 3px 0 0;
+  margin: 8px 0 0;
   font-size: 14px;
+  font-weight: 400;
+  color: var(--tone-a);
+}
+.badge-kind {
+  margin: 2px 0 0;
+  font-size: 13px;
+  font-weight: 300;
   color: #a79eaf;
 }
+
 .coding-footnote {
   margin: 44px 0 0;
-  font-size: 15px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 300;
   color: #a79eaf;
 }
 .coding-footnote a {
@@ -171,6 +363,7 @@
 .coding-footnote a:hover {
   color: #ffffff;
 }
+
 .platform-handle:focus-visible,
 .coding-footnote a:focus-visible {
   outline: 2px solid var(--accentColor);
@@ -178,24 +371,77 @@
   border-radius: 4px;
 }
 
-@media only screen and (max-width: 1025px) {
-  .coding-section {
-    padding: 70px 0 20px;
+@media only screen and (max-width: 1400px) {
+  .coding-section h2 {
+    font-size: 50px;
+    line-height: 50px;
   }
 }
-@media only screen and (max-width: 900px) {
+@media only screen and (max-width: 1025px) {
+  .coding-section {
+    padding: 70px 0px;
+    margin-bottom: 20px;
+  }
+  .coding-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .platform-grid {
     grid-template-columns: 1fr;
-    gap: 44px;
+  }
+}
+@media only screen and (max-width: 600px) {
+  .coding-section h2 {
+    width: 100%;
+    font-size: 36px;
+    line-height: 40px;
+    margin-top: 0;
+    padding-right: 28px;
+    box-sizing: border-box;
+  }
+  .coding-intro {
+    font-size: 17px;
+    margin-bottom: 40px;
+  }
+  .coding-stat {
+    padding: 22px 12px 18px;
+  }
+  .coding-stat-value {
+    font-size: 40px;
+  }
+  .platform-number {
+    font-size: 60px;
+  }
+  .badges-title {
+    font-size: 24px;
+    margin-bottom: 25px;
   }
   .badge-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px 10px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
   }
-  .badge-art {
-    height: 84px;
+  .badge {
+    padding: 22px 10px 18px;
   }
   .badge h4 {
-    font-size: 15px;
+    font-size: 16px;
+  }
+  .badge-art {
+    height: 88px;
+    max-width: 88px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .badge,
+  .badge-art {
+    transition: none;
+  }
+  .badge:hover .badge-art {
+    transform: none;
   }
 }

@@ -13,18 +13,20 @@
   z-index: 9999;
 }
 .header ul {
-  font-size: 14px;
+  font-size: 12px;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   margin: 0;
   padding: 0;
   list-style: none;
-  column-gap: 28px;
+  column-gap: 40px;
+  row-gap: 8px;
+  align-items: end;
 }
 .header ul li {
   margin-left: 0px;
   letter-spacing: 1px;
-  color: #eae5ec;
+  color: #ccc;
   font-weight: 600;
   cursor: pointer;
 }
@@ -40,12 +42,20 @@
 }
 .navbar-title {
   font-weight: 700;
-  font-size: 16px;
+  font-size: 14px;
   letter-spacing: 0.2px;
 }
 @media only screen and (min-width: 500px) {
   .header {
     padding: 20px 0px;
+  }
+  .header ul {
+    flex-direction: row;
+    align-items: center;
+    font-size: 14px;
+  }
+  .header ul li {
+    color: #eae5ec;
   }
   .navbar-title {
     font-size: 16px;
@@ -56,7 +66,7 @@
     padding: 35px 0px;
   }
   .header ul {
-    column-gap: 44px;
+    column-gap: 80px;
     font-size: 16px;
   }
   .navbar-connect {
@@ -70,87 +80,4 @@
   .navbar-connect {
     display: block;
   }
-}
-
-.menu-button,
-.mobile-menu {
-  display: none;
-}
-@media only screen and (max-width: 767px) {
-  .header {
-    align-items: center;
-    padding: 14px 0;
-  }
-  .navbar-links {
-    display: none;
-  }
-  .navbar-title,
-  .menu-button {
-    position: relative;
-    z-index: 1;
-  }
-  .menu-button {
-    display: block;
-    min-height: 44px;
-    margin-right: -10px;
-    padding: 0 10px;
-    font: inherit;
-    font-size: 16px;
-    font-weight: 500;
-    color: #ffffff;
-    background: none;
-    border: 0;
-    cursor: pointer;
-  }
-  .mobile-menu:not([hidden]) {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 100vw;
-    height: 100vh;
-    height: 100dvh;
-    padding: 104px 24px 36px;
-    box-sizing: border-box;
-    overflow-y: auto;
-    transform: translateX(-50%);
-    background: #130c1c;
-    user-select: auto;
-  }
-  .header .mobile-menu ul {
-    display: block;
-  }
-  .header .mobile-menu li {
-    font-size: 38px;
-    font-weight: 500;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-  }
-  .mobile-menu li a {
-    display: block;
-    padding: 8px 0;
-  }
-  .mobile-menu p {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 24px;
-    margin: 32px 0 0;
-  }
-  .mobile-menu p a {
-    padding: 10px 0;
-    font-size: 17px;
-    color: var(--accentColor);
-  }
-  html.menu-open,
-  html.menu-open body {
-    overflow: hidden !important;
-  }
-}
-.menu-button:focus-visible,
-.header a:focus-visible {
-  outline: 2px solid var(--accentColor);
-  outline-offset: 4px;
-  border-radius: 4px;
 }
