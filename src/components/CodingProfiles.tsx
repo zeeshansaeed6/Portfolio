@@ -22,31 +22,6 @@ const platformLogos: Record<PlatformId, ComponentType> = {
 
 const format = (value: number) => value.toLocaleString("en-US");
 
-/** Adds `is-visible` to the element the first time it scrolls into view. */
-const useReveal = <T extends HTMLElement>() => {
-  const ref = useRef<T>(null);
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-    if (prefersReducedMotion() || typeof IntersectionObserver === "undefined") {
-      element.classList.add("is-visible");
-      return;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          element.classList.add("is-visible");
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.12 }
-    );
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-  return ref;
-};
-
 /** Counts up to `value` the first time it scrolls into view. */
 const CountUp = ({ value, prefix = "" }: { value: number; prefix?: string }) => {
   const ref = useRef<HTMLSpanElement>(null);
@@ -90,51 +65,27 @@ const CountUp = ({ value, prefix = "" }: { value: number; prefix?: string }) => 
 };
 
 const CodingProfiles = () => {
-  const statsRef = useReveal<HTMLDivElement>();
-  const platformsRef = useReveal<HTMLDivElement>();
-  const badgesRef = useReveal<HTMLUListElement>();
-
   const totalSolved = platforms.reduce((sum, platform) => sum + platform.solved, 0);
   const platformNames = platforms.map((platform) => platform.name);
-  const stats = [
-    { value: totalSolved, label: "Problems solved", note: platformNames.join(", ") },
-    { value: badges.length, label: "Badges earned", note: "Skill, language and level badges" },
-    { value: codingStats.bestStreakDays, label: "Day best streak", note: `${codingStats.activeDays} active days` },
-    { value: codingStats.codolioRank, prefix: "#", label: "Codolio global rank", note: "Ranked by C Score" },
-  ];
-
   return (
     <div className="coding-section section-container" id="coding">
       <div className="coding-container">
         <h2>
-          Problem Solving <span>&</span>
-          <br /> Badges
+          <CountUp value={totalSolved} /> problems solved
         </h2>
         <p className="coding-intro">
-          {format(totalSolved)} problems solved across {platformNames.slice(0, -1).join(", ")} and{" "}
-          {platformNames[platformNames.length - 1]}, and {badges.length} badges earned along the way.
+          Across {platformNames.slice(0, -1).join(", ")} and {platformNames[platformNames.length - 1]}, on{" "}
+          {codingStats.activeDays} active days, with a best streak of {codingStats.bestStreakDays} days in a row. Ranked{" "}
+          {format(codingStats.codolioRank)} worldwide on Codolio.
         </p>
 
-        <div className="coding-stats" ref={statsRef}>
-          {stats.map((stat, index) => (
-            <div className="coding-stat reveal-item" style={{ "--i": index } as React.CSSProperties} key={stat.label}>
-              <strong className="coding-stat-value">
-                <CountUp value={stat.value} prefix={stat.prefix} />
-              </strong>
-              <span className="coding-stat-label">{stat.label}</span>
-              <span className="coding-stat-note">{stat.note}</span>
-            </div>
-          ))}
-        </div>
-
-        <div className="platform-grid" ref={platformsRef}>
-          {platforms.map((platform, index) => {
+        <div className="platform-grid">
+          {platforms.map((platform) => {
             const Logo = platformLogos[platform.id];
             const splitTotal = platform.split?.reduce((sum, part) => sum + part.value, 0) ?? 0;
             return (
               <article
-                className={`platform platform--${platform.id} reveal-item`}
-                style={{ "--i": index } as React.CSSProperties}
+                className={`platform platform--${platform.id}`}
                 key={platform.id}
               >
                 <header className="platform-header">
@@ -187,25 +138,18 @@ const CodingProfiles = () => {
                     </ul>
                   </div>
                 )}
-
-                <ul className="platform-highlights">
-                  {platform.highlights.map((highlight) => (
-                    <li key={highlight}>{highlight}</li>
-                  ))}
-                </ul>
               </article>
             );
           })}
         </div>
 
-        <h3 className="badges-title">Badges</h3>
-        <ul className="badge-grid" ref={badgesRef}>
-          {badges.map((badge, index) => {
+        <h3 className="badges-title">{badges.length} badges</h3>
+        <ul className="badge-grid">
+          {badges.map((badge) => {
             const platformName = platforms.find((platform) => platform.id === badge.platform)?.name ?? "";
             return (
               <li
-                className={`badge badge--${badge.platform} reveal-item`}
-                style={{ "--i": index } as React.CSSProperties}
+                className={`badge badge--${badge.platform}`}
                 key={`${badge.platform}-${badge.name}`}
               >
                 <img
@@ -218,11 +162,7 @@ const CodingProfiles = () => {
                   decoding="async"
                 />
                 <h4>{badge.name}</h4>
-                <p className="badge-meta">
-                  {platformName}
-                  {badge.earned ? ` · ${badge.earned}` : ""}
-                </p>
-                <p className="badge-kind">{badge.kind}</p>
+                <p className="badge-meta">{platformName}</p>
               </li>
             );
           })}

@@ -77,12 +77,12 @@
   font-weight: 300;
   letter-spacing: 1px;
   margin: 2px 0 0 0;
-  font-size: 12px;
+  font-size: 14px;
   opacity: 0.4;
   text-transform: uppercase;
 }
 .what-content p {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 18px;
   font-weight: 300;
   letter-spacing: 0.4px;
@@ -234,7 +234,7 @@
 .what-content-in h5 {
   font-weight: 400;
   opacity: 0.7;
-  font-size: 11.5px;
+  font-size: 14px;
   letter-spacing: 1px;
   text-transform: uppercase;
   font-family: "Geist", sans-serif;
@@ -258,7 +258,7 @@
   padding-bottom: 10px;
 }
 .what-tags {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 400;
   padding: 3px 9px;
   background-color: rgba(255, 255, 255, 0.1);
@@ -295,7 +295,7 @@
     width: 440px;
   }
   .what-content p {
-    font-size: 12.5px;
+    font-size: 14px;
     line-height: 17px;
   }
   .what-noTouch:hover,
@@ -311,11 +311,16 @@
     min-height: 28%;
   }
   .what-tags {
-    font-size: 11.5px;
+    font-size: 14px;
     padding: 2px 8px;
   }
 }
 @media only screen and (max-width: 1024px) {
+  /* Laid out from the start on phones and tablets: revealing it on scroll made
+     the page grow and the pinned project rail below jump. */
+  .what-box-in {
+    display: flex;
+  }
   .whatIDO {
     height: auto;
     padding: 50px 0px;
@@ -331,7 +336,7 @@
     max-width: 480px;
   }
   .what-content p {
-    font-size: 13px;
+    font-size: 14px;
   }
   .what-noTouch:hover,
   .what-content-active {
@@ -383,7 +388,7 @@
     padding: 20px 25px;
   }
   .what-content p {
-    font-size: 12px;
+    font-size: 14px;
     line-height: 16px;
   }
   .what-noTouch:hover,
@@ -392,7 +397,7 @@
     min-height: 72%;
   }
   .what-tags {
-    font-size: 11px;
+    font-size: 14px;
     padding: 2px 7px;
   }
 

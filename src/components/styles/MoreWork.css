@@ -1,0 +1,82 @@
+.more-work {
+  margin: 0 auto;
+  padding: 60px 0 40px;
+}
+.more-work h2 {
+  margin: 0 0 28px;
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 500;
+  letter-spacing: -0.3px;
+}
+.more-work ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 56px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.more-work li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  padding: 22px 0;
+  border-top: 1px solid rgba(194, 164, 255, 0.14);
+}
+.more-work img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.more-work h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+/* The project name is the link; its hit area covers the whole row. */
+.more-work h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.more-work li:hover h3 a,
+.more-work li:hover .more-work-link {
+  color: var(--accentColor);
+}
+.more-work p {
+  margin: 6px 0 8px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #b9b1c1;
+}
+.more-work-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  color: #eae5ec;
+}
+.more-work li:focus-within {
+  outline: 2px solid var(--accentColor);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+.more-work h3 a:focus {
+  outline: none;
+}
+@media only screen and (max-width: 1100px) {
+  .more-work ul {
+    grid-template-columns: 1fr;
+  }
+}
+@media only screen and (max-width: 600px) {
+  .more-work li {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 16px;
+  }
+}

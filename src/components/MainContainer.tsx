@@ -1,10 +1,12 @@
 import { lazy, PropsWithChildren, Suspense, useEffect, useState } from "react";
 import About from "./About";
 import Career from "./Career";
+import Certifications from "./Certifications";
 import CodingProfiles from "./CodingProfiles";
 import Contact from "./Contact";
 import Cursor from "./Cursor";
 import Landing from "./Landing";
+import MoreWork from "./MoreWork";
 import Navbar from "./Navbar";
 import SocialIcons from "./SocialIcons";
 import WhatIDo from "./WhatIDo";
@@ -47,8 +49,10 @@ const MainContainer = ({ children }: PropsWithChildren) => {
             <About />
             <WhatIDo />
             <Career />
-            <CodingProfiles />
             <Work />
+            <MoreWork />
+            <CodingProfiles />
+            <Certifications />
             <Suspense fallback={<div>Loading....</div>}>
               {/* defer the ~3MB 3D chunk until the hero has finished loading */}
               {!isLoading && <TechStack />}

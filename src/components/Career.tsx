@@ -1,25 +1,4 @@
 import "./styles/Career.css";
-import { FaCertificate } from "react-icons/fa6";
-
-const certifications = [
-  "Software Engineer (HackerRank)",
-  "Software Engineering Intern (HackerRank)",
-  "Advanced Software Engineering (Walmart USA – Forage)",
-  "Blackbird - Software Engineering Job Simulation",
-  "Problem Solving Intermediate (HackerRank)",
-  "Oracle Cloud Infrastructure Certified AI Foundation Associate",
-  "AWS Certified Machine Learning",
-  "Google Cloud AI",
-  "Microsoft Azure AI Essentials Professional Certificate (Microsoft & LinkedIn)",
-  "Generative AI Professional Certificate (Snowflake)",
-  "Generative AI Foundation Certificate (Microsoft)",
-  "Deloitte Australia - Technology Job Simulation",
-  "Deloitte Australia Data Analytics Job Simulation Certificate",
-  "AWS Cloud Practitioner Essentials",
-  "Generative AI Foundations Certificate (upGrad)",
-  "NPTEL Certifications",
-  "MERN Full-Stack Course (AccioJob)",
-];
 
 const Career = () => {
   return (
@@ -68,20 +47,6 @@ const Career = () => {
             <p>
               Pursuing undergraduate degree in engineering at Osmania University, Hyderabad (Started 2024). Deepening expertise in Data Structures & Algorithms (DSA), Generative AI, full-stack systems, and scalable backend architecture.
             </p>
-          </div>
-        </div>
-
-        <div className="certifications-container">
-          <h3 className="certifications-title">Licenses & Certifications</h3>
-          <div className="certifications-grid">
-            {certifications.map((cert, index) => (
-              <div className="cert-card" key={index}>
-                <span className="cert-icon">
-                  <FaCertificate />
-                </span>
-                <span className="cert-name">{cert}</span>
-              </div>
-            ))}
           </div>
         </div>
       </div>
